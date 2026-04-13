@@ -1,0 +1,128 @@
+-- รวมสคริปต์สำหรับจดบันทึก
+
+local player = game.Players.LocalPlayer
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Parent = game.CoreGui
+ScreenGui.ResetOnSpawn = false
+
+local PosFrame = Instance.new("Frame")
+PosFrame.Parent = ScreenGui
+PosFrame.Size = UDim2.new(0, 220, 0, 40)
+PosFrame.Position = UDim2.new(0, 10, 0, 10) 
+PosFrame.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+PosFrame.BackgroundTransparency = 0.3
+
+local PosBtn = Instance.new("TextButton")
+PosBtn.Parent = PosFrame
+PosBtn.Size = UDim2.new(1, 0, 1, 0)
+PosBtn.BackgroundTransparency = 1
+PosBtn.TextColor3 = Color3.fromRGB(0, 255, 150)
+PosBtn.TextSize = 14
+PosBtn.Font = Enum.Font.Code
+PosBtn.Text = "X: 0 Y: 0 Z: 0"
+
+local NoteFrame = Instance.new("Frame")
+NoteFrame.Parent = ScreenGui
+NoteFrame.Size = UDim2.new(0, 260, 0, 270)
+NoteFrame.Position = UDim2.new(1, -270, 0.3, 0)
+NoteFrame.BackgroundColor3 = Color3.fromRGB(15, 15, 15)
+NoteFrame.Active, NoteFrame.Draggable = true, true
+
+local NoteTitle = Instance.new("TextLabel")
+NoteTitle.Parent = NoteFrame
+NoteTitle.Size = UDim2.new(1, 0, 0, 30)
+NoteTitle.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+NoteTitle.Text = " NOTES & LOCK"
+NoteTitle.TextColor3 = Color3.new(1,1,1)
+NoteTitle.Font = Enum.Font.GothamBold
+
+local NoteBox = Instance.new("TextBox")
+NoteBox.Parent = NoteFrame
+NoteBox.Size = UDim2.new(1, -20, 0, 130)
+NoteBox.Position = UDim2.new(0, 10, 0, 40)
+NoteBox.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
+NoteBox.TextColor3 = Color3.new(1,1,1)
+NoteBox.MultiLine, NoteBox.TextWrapped = true, true
+NoteBox.TextYAlignment = Enum.TextYAlignment.Top
+NoteBox.PlaceholderText = "Write your coordinates or notes here..."
+NoteBox.ClearTextOnFocus = false
+NoteBox.Text = ""
+
+local CopyBtn = Instance.new("TextButton")
+CopyBtn.Parent = NoteFrame
+CopyBtn.Size = UDim2.new(1, -20, 0, 35)
+CopyBtn.Position = UDim2.new(0, 10, 0, 175)
+CopyBtn.Text = "COPY ALL TEXT"
+CopyBtn.BackgroundColor3 = Color3.fromRGB(0, 102, 204)
+CopyBtn.TextColor3 = Color3.new(1,1,1)
+CopyBtn.Font = Enum.Font.GothamBold
+
+local LockBtn = Instance.new("TextButton")
+LockBtn.Parent = NoteFrame
+LockBtn.Size = UDim2.new(1, -20, 0, 35)
+LockBtn.Position = UDim2.new(0, 10, 0, 215)
+LockBtn.Text = "LOCK POSITION: OFF"
+LockBtn.BackgroundColor3 = Color3.fromRGB(150, 0, 0)
+LockBtn.TextColor3 = Color3.new(1,1,1)
+LockBtn.Font = Enum.Font.GothamBold
+
+loadstring(game:HttpGet('https://raw.githubusercontent.com/EdgeIY/infiniteyield/master/source'))()
+
+local locked = false
+local lockPos = nil
+
+PosBtn.MouseButton1Click:Connect(function()
+    if setclipboard then
+        setclipboard(PosBtn.Text)
+        local originalColor = PosBtn.TextColor3
+        PosBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+        task.wait(0.2)
+        PosBtn.TextColor3 = originalColor
+    end
+end)
+
+LockBtn.MouseButton1Click:Connect(function()
+    locked = not locked
+    if locked then
+        if player.Character and player.Character:FindFirstChild("HumanoidRootPart") then
+            lockPos = player.Character.HumanoidRootPart.CFrame
+            LockBtn.Text = "LOCK POSITION: ON"
+            LockBtn.BackgroundColor3 = Color3.fromRGB(0, 150, 0)
+        end
+    else
+        lockPos = nil
+        LockBtn.Text = "LOCK POSITION: OFF"
+        LockBtn.BackgroundColor3 = Color3.fromRGB(150, 0, 0)
+    end
+end)
+
+CopyBtn.MouseButton1Click:Connect(function()
+    if setclipboard then 
+        setclipboard(NoteBox.Text)
+        local oldText = CopyBtn.Text
+        CopyBtn.Text = "COPIED!"
+        task.wait(1)
+        CopyBtn.Text = oldText
+    end
+end)
+
+local hrp
+local function updateChar(char)
+    hrp = char:WaitForChild("HumanoidRootPart")
+end
+if player.Character then updateChar(player.Character) end
+player.CharacterAdded:Connect(updateChar)
+
+game:GetService("RunService").Heartbeat:Connect(function()
+    if not hrp or not hrp.Parent then return end
+    
+    local pos = hrp.Position
+    local posString = string.format("X: %.2f Y: %.2f Z: %.2f", pos.X, pos.Y, pos.Z)
+    PosBtn.Text = posString
+
+    if locked and lockPos then
+        hrp.CFrame = lockPos
+        hrp.AssemblyLinearVelocity = Vector3.new(0, 0, 0)
+        hrp.AssemblyAngularVelocity = Vector3.new(0, 0, 0)
+    end
+end)
