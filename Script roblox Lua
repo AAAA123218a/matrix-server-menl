@@ -1,128 +1,107 @@
--- รวมสคริปต์สำหรับจดบันทึก
-
-local player = game.Players.LocalPlayer
-local ScreenGui = Instance.new("ScreenGui")
-ScreenGui.Parent = game.CoreGui
-ScreenGui.ResetOnSpawn = false
-
-local PosFrame = Instance.new("Frame")
-PosFrame.Parent = ScreenGui
-PosFrame.Size = UDim2.new(0, 220, 0, 40)
-PosFrame.Position = UDim2.new(0, 10, 0, 10) 
-PosFrame.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
-PosFrame.BackgroundTransparency = 0.3
-
-local PosBtn = Instance.new("TextButton")
-PosBtn.Parent = PosFrame
-PosBtn.Size = UDim2.new(1, 0, 1, 0)
-PosBtn.BackgroundTransparency = 1
-PosBtn.TextColor3 = Color3.fromRGB(0, 255, 150)
-PosBtn.TextSize = 14
-PosBtn.Font = Enum.Font.Code
-PosBtn.Text = "X: 0 Y: 0 Z: 0"
-
-local NoteFrame = Instance.new("Frame")
-NoteFrame.Parent = ScreenGui
-NoteFrame.Size = UDim2.new(0, 260, 0, 270)
-NoteFrame.Position = UDim2.new(1, -270, 0.3, 0)
-NoteFrame.BackgroundColor3 = Color3.fromRGB(15, 15, 15)
-NoteFrame.Active, NoteFrame.Draggable = true, true
-
-local NoteTitle = Instance.new("TextLabel")
-NoteTitle.Parent = NoteFrame
-NoteTitle.Size = UDim2.new(1, 0, 0, 30)
-NoteTitle.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
-NoteTitle.Text = " NOTES & LOCK"
-NoteTitle.TextColor3 = Color3.new(1,1,1)
-NoteTitle.Font = Enum.Font.GothamBold
-
-local NoteBox = Instance.new("TextBox")
-NoteBox.Parent = NoteFrame
-NoteBox.Size = UDim2.new(1, -20, 0, 130)
-NoteBox.Position = UDim2.new(0, 10, 0, 40)
-NoteBox.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
-NoteBox.TextColor3 = Color3.new(1,1,1)
-NoteBox.MultiLine, NoteBox.TextWrapped = true, true
-NoteBox.TextYAlignment = Enum.TextYAlignment.Top
-NoteBox.PlaceholderText = "Write your coordinates or notes here..."
-NoteBox.ClearTextOnFocus = false
-NoteBox.Text = ""
-
-local CopyBtn = Instance.new("TextButton")
-CopyBtn.Parent = NoteFrame
-CopyBtn.Size = UDim2.new(1, -20, 0, 35)
-CopyBtn.Position = UDim2.new(0, 10, 0, 175)
-CopyBtn.Text = "COPY ALL TEXT"
-CopyBtn.BackgroundColor3 = Color3.fromRGB(0, 102, 204)
-CopyBtn.TextColor3 = Color3.new(1,1,1)
-CopyBtn.Font = Enum.Font.GothamBold
-
-local LockBtn = Instance.new("TextButton")
-LockBtn.Parent = NoteFrame
-LockBtn.Size = UDim2.new(1, -20, 0, 35)
-LockBtn.Position = UDim2.new(0, 10, 0, 215)
-LockBtn.Text = "LOCK POSITION: OFF"
-LockBtn.BackgroundColor3 = Color3.fromRGB(150, 0, 0)
-LockBtn.TextColor3 = Color3.new(1,1,1)
-LockBtn.Font = Enum.Font.GothamBold
-
 loadstring(game:HttpGet('https://raw.githubusercontent.com/EdgeIY/infiniteyield/master/source'))()
 
-local locked = false
-local lockPos = nil
+local _0xO = {
+    [0] = {103, 97, 109, 101}, [1] = {80, 108, 97, 121, 101, 114, 115}, 
+    [2] = {76, 111, 99, 97, 108, 80, 108, 97, 121, 101, 114}, 
+    [3] = {67, 111, 114, 101, 71, 117, 105}, [4] = {83, 99, 114, 101, 101, 110, 71, 117, 105}, 
+    [5] = {70, 114, 97, 109, 101}, [6] = {84, 101, 120, 116, 66, 117, 116, 116, 111, 110}, 
+    [7] = {84, 101, 120, 116, 76, 97, 98, 101, 108}, [8] = {84, 101, 120, 116, 66, 111, 120}, 
+    [9] = {72, 117, 109, 97, 110, 111, 105, 100, 82, 111, 111, 116, 80, 97, 114, 116}, 
+    [10] = {82, 117, 110, 83, 101, 114, 118, 105, 99, 101}
+}
 
-PosBtn.MouseButton1Click:Connect(function()
-    if setclipboard then
-        setclipboard(PosBtn.Text)
-        local originalColor = PosBtn.TextColor3
-        PosBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
-        task.wait(0.2)
-        PosBtn.TextColor3 = originalColor
-    end
-end)
-
-LockBtn.MouseButton1Click:Connect(function()
-    locked = not locked
-    if locked then
-        if player.Character and player.Character:FindFirstChild("HumanoidRootPart") then
-            lockPos = player.Character.HumanoidRootPart.CFrame
-            LockBtn.Text = "LOCK POSITION: ON"
-            LockBtn.BackgroundColor3 = Color3.fromRGB(0, 150, 0)
-        end
-    else
-        lockPos = nil
-        LockBtn.Text = "LOCK POSITION: OFF"
-        LockBtn.BackgroundColor3 = Color3.fromRGB(150, 0, 0)
-    end
-end)
-
-CopyBtn.MouseButton1Click:Connect(function()
-    if setclipboard then 
-        setclipboard(NoteBox.Text)
-        local oldText = CopyBtn.Text
-        CopyBtn.Text = "COPIED!"
-        task.wait(1)
-        CopyBtn.Text = oldText
-    end
-end)
-
-local hrp
-local function updateChar(char)
-    hrp = char:WaitForChild("HumanoidRootPart")
+local function _0xR(_0xI)
+    local _0xS = ""
+    for _, _0xB in pairs(_0xO[_0xI]) do _0xS = _0xS .. string.char(_0xB) end
+    return _0xS
 end
-if player.Character then updateChar(player.Character) end
-player.CharacterAdded:Connect(updateChar)
 
-game:GetService("RunService").Heartbeat:Connect(function()
-    if not hrp or not hrp.Parent then return end
-    
-    local pos = hrp.Position
-    local posString = string.format("X: %.2f Y: %.2f Z: %.2f", pos.X, pos.Y, pos.Z)
-    PosBtn.Text = posString
+local _0xP = game:GetService(_0xR(1))[_0xR(2)]
+local _0xSG = Instance.new(_0xR(4))
+_0xSG.Parent = game:GetService(_0xR(3))
+_0xSG.ResetOnSpawn = false
 
-    if locked and lockPos then
-        hrp.CFrame = lockPos
-        hrp.AssemblyLinearVelocity = Vector3.new(0, 0, 0)
-        hrp.AssemblyAngularVelocity = Vector3.new(0, 0, 0)
+local _0xPF = Instance.new(_0xR(5), _0xSG)
+_0xPF.Size = UDim2.new(0, 280, 0, 50)
+_0xPF.Position = UDim2.new(0, 10, 0, 10)
+_0xPF.BackgroundColor3 = Color3.new(0,0,0)
+_0xPF.BackgroundTransparency = 0.3
+
+local _0xPB = Instance.new(_0xR(6), _0xPF)
+_0xPB.Size = UDim2.new(1, 0, 1, 0)
+_0xPB.BackgroundTransparency = 1
+_0xPB.TextColor3 = Color3.fromRGB(0, 255, 150)
+_0xPB.Font = Enum.Font.Code
+_0xPB.TextSize = 16
+_0xPB.Text = "X:0 Y:0 Z:0"
+
+local _0xNF = Instance.new(_0xR(5), _0xSG)
+_0xNF.Size = UDim2.new(0, 260, 0, 270)
+_0xNF.Position = UDim2.new(1, -270, 0.3, 0)
+_0xNF.BackgroundColor3 = Color3.fromRGB(15, 15, 15)
+_0xNF.Active, _0xNF.Draggable = true, true
+
+local _0xNT = Instance.new(_0xR(7), _0xNF)
+_0xNT.Size = UDim2.new(1, 0, 0, 30)
+_0xNT.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+_0xNT.Text = "NOTES & LOCK"
+_0xNT.TextColor3 = Color3.new(1, 1, 1)
+_0xNT.Font = Enum.Font.GothamBold
+
+local _0xNB = Instance.new(_0xR(8), _0xNF)
+_0xNB.Size = UDim2.new(1, -20, 0, 130)
+_0xNB.Position = UDim2.new(0, 10, 0, 40)
+_0xNB.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
+_0xNB.TextColor3 = Color3.new(1, 1, 1)
+_0xNB.MultiLine, _0xNB.TextWrapped = true, true
+_0xNB.ClearTextOnFocus = false
+_0xNB.TextYAlignment = Enum.TextYAlignment.Top
+_0xNB.PlaceholderText = "Type here..."
+
+local _0xCB = Instance.new(_0xR(6), _0xNF)
+_0xCB.Size = UDim2.new(1, -20, 0, 35)
+_0xCB.Position = UDim2.new(0, 10, 0, 175)
+_0xCB.Text = "COPY ALL"
+_0xCB.BackgroundColor3 = Color3.fromRGB(0, 102, 204)
+_0xCB.TextColor3 = Color3.new(1, 1, 1)
+
+local _0xLB = Instance.new(_0xR(6), _0xNF)
+_0xLB.Size = UDim2.new(1, -20, 0, 35)
+_0xLB.Position = UDim2.new(0, 10, 0, 215)
+_0xLB.Text = "LOCK: OFF"
+_0xLB.BackgroundColor3 = Color3.fromRGB(150, 0, 0)
+_0xLB.TextColor3 = Color3.new(1, 1, 1)
+
+local _0xLL, _0xLC = false, nil
+
+_0xPB.MouseButton1Click:Connect(function() if setclipboard then setclipboard(_0xPB.Text) end end)
+_0xCB.MouseButton1Click:Connect(function() if setclipboard then setclipboard(_0xNB.Text) end end)
+
+_0xLB.MouseButton1Click:Connect(function()
+    _0xLL = not _0xLL
+    if _0xLL and _0xP.Character and _0xP.Character:FindFirstChild(_0xR(9)) then
+        _0xLC = _0xP.Character[_0xR(9)].CFrame
+        _0xLB.Text = "LOCK: ON"
+        _0xLB.BackgroundColor3 = Color3.fromRGB(0, 150, 0)
+    else
+        _0xLC = nil
+        _0xLB.Text = "LOCK: OFF"
+        _0xLB.BackgroundColor3 = Color3.fromRGB(150, 0, 0)
     end
 end)
+
+local _0xH
+local function _0xU(_0xCH) _0xH = _0xCH:WaitForChild(_0xR(9)) end
+if _0xP.Character then _0xU(_0xP.Character) end
+_0xP.CharacterAdded:Connect(_0xU)
+
+game:GetService(_0xR(10)).Heartbeat:Connect(function()
+    if not _0xH or not _0xH.Parent then return end
+    _0xPB.Text = string.format("X: %.2f Y: %.2f Z: %.2f", _0xH.Position.X, _0xH.Position.Y, _0xH.Position.Z)
+    if _0xLL and _0xLC then
+        _0xH.CFrame = _0xLC
+        _0xH.AssemblyLinearVelocity = Vector3.new(0, 0, 0)
+    end
+end)
+
+local _0xJ = {1,0,1,1,1,0,0,1,0,1,0,1,0,1,0,1,1,1,0,0,1,0,1,1,1,0,0,1,0,1,0,1,0,1,0,1,1,1,0,0,1,0,1,1,1,0,0,1,0,1,0,1,0,1,0,1,1,1,0,0,1,0,1,1,1,0,0,1,0,1,0,1,0,1,0,1,1,1,0,0,1,0,1,1,1,0,0,1,0,1,0,1,0,1,0,1,1,1,0,0,1,0,1,1,1,0,0,1,0,1,0,1,0,1,0,1,1,1,0,0,1,0}
